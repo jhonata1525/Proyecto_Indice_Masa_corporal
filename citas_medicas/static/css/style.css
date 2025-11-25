@@ -1,0 +1,36 @@
+/* Mejorar la sombra de las tarjetas */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+}
+
+/* Botones */
+.btn-primary {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Alinear la tabla */
+.table td {
+    vertical-align: middle;
+}
+
+/* Mensajes flash */
+.alert {
+    font-size: 15px;
+}
+
+/* Animación suave */
+.fade-in {
+    animation: fadeIn .5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0 }
+    to   { opacity: 1 }
+}

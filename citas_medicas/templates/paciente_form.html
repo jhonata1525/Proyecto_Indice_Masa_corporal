@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar Paciente' if paciente else 'Nuevo Paciente' }}{% endblock %}
+
+{% block content %}
+<div class="col-md-7 mx-auto">
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h3 class="fw-bold mb-3">{{ 'Editar' if paciente else 'Nuevo' }} Paciente</h3>
+
+      <form method="post">
+
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input name="nombre" class="form-control" required value="{{ paciente.nombre if paciente else '' }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Documento</label>
+          <input name="documento" class="form-control" value="{{ paciente.documento if paciente else '' }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Fecha de nacimiento</label>
+          <input type="date" name="fecha_nacimiento" class="form-control"
+                 value="{{ paciente.fecha_nacimiento if paciente else '' }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Teléfono</label>
+          <input name="telefono" class="form-control" value="{{ paciente.telefono if paciente else '' }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" value="{{ paciente.email if paciente else '' }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Dirección</label>
+          <input name="direccion" class="form-control" value="{{ paciente.direccion if paciente else '' }}">
+        </div>
+
+        <button class="btn btn-success">Guardar</button>
+        <a class="btn btn-secondary" href="{{ url_for('pacientes') }}">Cancelar</a>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

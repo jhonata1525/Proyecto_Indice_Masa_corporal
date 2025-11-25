@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Calculadora IMC{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h3 class="fw-bold mb-3">Calculadora IMC</h3>
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Paciente</label>
+                        <select name="paciente_id" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            {% for p in pacientes %}
+                                <option value="{{ p.id }}">{{ p.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Peso (kg)</label>
+                        <input type="number" name="peso" class="form-control" step="0.1" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Altura (m)</label>
+                        <input type="number" name="altura" class="form-control" step="0.01" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de comida</label>
+                        <select name="tipo_comida" class="form-select" required>
+                            <option value="desayuno">Desayuno</option>
+                            <option value="almuerzo">Almuerzo</option>
+                            <option value="cena">Cena</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary w-100">Calcular</button>
+
+                </form>
+            </div>
+        </div>
+
+        {% if resultado %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+
+                <h4 class="fw-bold">Resultado IMC</h4>
+
+                <p><strong>Paciente:</strong> {{ resultado.nombre_paciente }}</p>
+                <p><strong>Peso:</strong> {{ resultado.peso }} kg</p>
+                <p><strong>Altura:</strong> {{ resultado.altura }} m</p>
+                <p><strong>IMC:</strong> {{ resultado.imc }}</p>
+                <p><strong>Clasificación:</strong> {{ resultado.tipo|capitalize }}</p>
+                <p><strong>Recomendación:</strong> {{ resultado.recomendacion }}</p>
+
+                <a href="{{ url_for('imc_historial_paciente', paciente_id=resultado.paciente_id) }}"
+                   class="btn btn-outline-secondary mt-2">
+                    Ver historial IMC del paciente
+                </a>
+
+                <a href="{{ url_for('actividad', paciente_id=resultado.paciente_id) }}"
+                   class="btn btn-outline-warning mt-2">
+                    Ver actividad física recomendada
+                </a>
+
+            </div>
+        </div>
+
+        {% if plan %}
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4 class="fw-bold mb-3">Plan nutricional ({{ resultado.tipo_comida|capitalize }})</h4>
+
+                {% for categoria, items in plan.items() %}
+                    <h5 class="text-primary">{{ categoria|capitalize }}</h5>
+                    <ul>
+                        {% for item in items %}
+                            <li>{{ item.nombre }} — <strong>{{ item.cantidad }}</strong></li>
+                        {% endfor %}
+                    </ul>
+                {% endfor %}
+
+            </div>
+        </div>
+        {% endif %}
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

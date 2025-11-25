@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>Pacientes</h4>
+  <a href="{{ url_for('paciente_nuevo') }}" class="btn btn-primary">Nuevo paciente</a>
+</div>
+
+<div class="list-group">
+  {% for p in pacientes %}
+  <div class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+      <strong>{{ p.nombre }}</strong><br>
+      <small>{{ p.documento or '' }} • {{ p.email or '' }} • {{ p.telefono or '' }}</small>
+    </div>
+    <div>
+      <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('paciente_editar', id=p.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('paciente_borrar', id=p.id) }}" style="display:inline" onsubmit="return confirm('Eliminar paciente?')">
+        <button class="btn btn-sm btn-danger">Borrar</button>
+      </form>
+      <a class="btn btn-sm btn-outline-info" href="{{ url_for('historias', patient_id=p.id) }}">Historias</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

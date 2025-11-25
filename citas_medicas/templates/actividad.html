@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Actividad Física{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Actividad Física</h2>
+
+    <!-- Select de pacientes -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form method="POST">
+                <label class="form-label fw-bold">Seleccionar paciente</label>
+                <select name="paciente_id" class="form-select mb-3" required>
+                    <option value="">Seleccione...</option>
+                    {% for p in pacientes %}
+                        <option value="{{ p.id }}" {% if seleccionado == p.id|string %}selected{% endif %}>
+                            {{ p.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button class="btn btn-warning w-100">Ver actividad recomendada</button>
+            </form>
+        </div>
+    </div>
+
+    {% if seleccionado and not imc %}
+        <div class="alert alert-info">
+            El paciente seleccionado no tiene registros de IMC aún.
+            <a href="{{ url_for('imc') }}">Calcular IMC</a>
+        </div>
+    {% endif %}
+
+    {% if imc %}
+        <!-- Último IMC -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Último IMC del paciente</h4>
+                <p><strong>IMC:</strong> {{ imc.imc }} ({{ imc.clasificacion | capitalize }})</p>
+                <p><small>Fecha: {{ imc.fecha }}</small></p>
+            </div>
+        </div>
+
+        <!-- Plan de ejercicios -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h3>{{ plan.titulo }}</h3>
+                <ul>
+                    {% for ejercicio in plan.ejercicios %}
+                        <li>{{ ejercicio }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Plan semanal -->
+        <h3 class="mt-4">Plan Semanal Recomendado</h3>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Actividad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dia, actividad in semanal %}
+                <tr>
+                    <td>{{ dia }}</td>
+                    <td>{{ actividad }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+</div>
+{% endblock %}
